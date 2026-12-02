@@ -37,7 +37,7 @@ jobs:
         with:
           languages: java-kotlin, javascript-typescript
       - name: Build Java project for CodeQL
-        run: sh mvnw -B -DskipTests compile
+        run: mvn -B -DskipTests compile
       - uses: github/codeql-action/analyze@v4
         with:
           category: "/language:java-javascript"
