@@ -116,7 +116,7 @@ class TransferenciasPostgresIT {
                 .schemas(esquema).defaultSchema(esquema)
                 .baselineOnMigrate(true).baselineVersion("0").load().migrate();
             assertEquals(1,jdbc.queryForObject("SELECT count(*) FROM "+esquema+".usuarios WHERE email='legado@example.com'",Integer.class));
-            assertEquals(2,jdbc.queryForObject("SELECT count(*) FROM "+esquema+".flyway_schema_history WHERE success",Integer.class));
+            assertEquals(4,jdbc.queryForObject("SELECT count(*) FROM "+esquema+".flyway_schema_history WHERE success",Integer.class));
         } finally { jdbc.execute("DROP SCHEMA "+esquema+" CASCADE"); }
     }
 }
