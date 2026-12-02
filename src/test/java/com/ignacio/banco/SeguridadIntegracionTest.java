@@ -121,5 +121,12 @@ class SeguridadIntegracionTest {
         assertEquals(200, estado.statusCode());
         assertTrue(estado.headers().firstValue("X-Correlation-ID").isPresent());
 
+        // Verifica headers HTTP de seguridad configurados en SecurityConfig
+        assertEquals("nosniff", estado.headers().firstValue("X-Content-Type-Options").orElse(""));
+        assertEquals("DENY", estado.headers().firstValue("X-Frame-Options").orElse(""));
+        assertEquals("no-referrer", estado.headers().firstValue("Referrer-Policy").orElse(""));
+        assertTrue(estado.headers().firstValue("Content-Security-Policy").orElse("").contains("default-src 'self'"));
+        assertTrue(estado.headers().firstValue("Permissions-Policy").orElse("").contains("geolocation=()"));
+
     }
 }

@@ -78,5 +78,6 @@ src/main/java/com/ignacio/banco/
 ## Documentación y Guías de Entrevista
 
 - **[Demostración y decisiones técnicas para entrevistas](docs/DEMO_Y_ENTREVISTA.md):** Pitch de 30 segundos, recorrido guiado y respuestas a preguntas técnicas de selección.
+- **[Revisión AppSec OWASP API Top 10](docs/SECURITY_AUDIT_OWASP.md):** Controles de seguridad implementados, hallazgos corregidos y chequeos DevSecOps (`.github/workflows/devsecops.yml`).
 - **[Arquitectura y especificación de endpoints](docs/ARQUITECTURA_Y_API.md):** Diagramas, modelo por capas y catálogo completo de rutas.
 - **[Mapa de clases y responsabilidades](docs/MAPA_DE_CLASES.md):** Detalle técnico de cada componente del sistema.
